@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abanoup Nader Photography</title>
+<meta name="claude:search" content="Minimal dark website for a wedding photography and cinematography studio: logo on the left with a slide-out side menu, a full-screen hero slider, a four-column square photo grid, and about, films, packages request and contact pages whose forms open WhatsApp. Navy background with beige serif type, like a photographer's portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, minimal, gallery-like — the photos do the talking
+   IDEA: a photographer's printed portfolio book: centred mark, big serif lines, square prints in a grid
+   PICTURE: full-screen hero slider, then a 4-column grid of square prints (drop in real photos to fill them)
+   COLOUR and TYPE: brand navy #112342 ground, beige #e5d7ca text, white for titles; Cormorant Garamond + Jost light
+   LAYOUT: centred nav with the mark in the middle, pages switched by the menu, deep-navy footer band */
+:root{color-scheme:dark;--bg:#112342;--alt:#0d1c37;--deep:#091528;--ink:#e5d7ca;--mut:#b3a99f;--wh:#fff;--ln:#e5d7ca2e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.8 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:var(--wh);line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(32px,4.2vw,48px)}h3{font-size:26px}
+a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:0 max(4vw,16px)}.band{padding:clamp(56px,7vw,100px) 0}
+.c{text-align:center}.p{max-width:900px;margin:0 auto;color:var(--mut)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.page{display:none}.page.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:30;background:var(--bg)}
+nav .in{display:grid;grid-template-columns:1fr 44px;align-items:center;padding:6px max(4vw,16px)}
+.mark{grid-column:1;justify-self:start;display:block;line-height:0}.mark img{height:36px;width:auto;display:block}
+.burger{grid-column:2;justify-self:end;background:none;border:0;width:44px;height:44px;cursor:pointer;display:grid;place-content:center;gap:5px}
+.burger span{display:block;width:22px;height:1.3px;background:var(--wh)}
+.dr{position:fixed;inset:0;z-index:60;visibility:hidden}
+.dr.open{visibility:visible}
+.sh{position:absolute;inset:0;background:#0915288c;opacity:0;transition:opacity .35s}
+.dr.open .sh{opacity:1}
+.pn{position:absolute;top:0;right:0;height:100%;width:min(290px,72vw);background:var(--deep);padding:72px 32px 32px;display:flex;flex-direction:column;gap:6px;transform:translateX(100%);transition:transform .4s ease;box-shadow:-10px 0 40px #0008}
+.dr.open .pn{transform:none}
+.pn a.l{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:16px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--wh);padding:11px 0;border-bottom:1px solid var(--ln);opacity:.85}
+.pn a.l:hover,.pn a.l[aria-current]{opacity:1;color:var(--ink)}
+.pn .x{position:absolute;top:14px;right:14px;background:none;border:0;color:var(--wh);font-size:20px;width:44px;height:44px;cursor:pointer}
+.pn img{width:130px;height:auto;margin-top:auto;opacity:.8}
+</style>
+<nav id="nav"><div class="in">
+  <a class="mark" href="#home"><img src="logo.png" alt="Abanoup Nader Photography"></a>
+  <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false" aria-controls="dr"><span></span><span></span><span></span></button>
+</div></nav>
+<div class="dr" id="dr"><div class="sh" id="sh"></div><div class="pn" role="dialog" aria-label="Menu">
+  <button class="x" id="dx" aria-label="Close menu">✕</button>
+  <a class="l" href="#home">Home</a><a class="l" href="#about">About</a><a class="l" href="#films">Cinematography</a><a class="l" href="#packages">Packages</a>
+  <img src="logo.png" alt="">
+</div></div>
+
+<!-- HOME -->
+<style>
+.hero{position:relative;height:min(78vh,720px);min-height:420px;overflow:hidden;background:var(--deep)}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;background-size:cover;background-position:center}
+.sl.on{opacity:1}
+.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(#09152866,#091528aa)}
+.cap{display:none;position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 70px;z-index:2}
+.cap h1{font-size:clamp(40px,6vw,72px);font-weight:500;margin:0 0 18px}
+.cap p{margin:0;font-family:Jost;font-weight:400;font-size:14px;letter-spacing:.28em;color:var(--wh)}
+.ar{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;background:none;border:0;color:var(--wh);font-size:24px;cursor:pointer;opacity:.8}
+.ar:hover{opacity:1}.ar.pv{left:max(3vw,6px)}.ar.nx{right:max(3vw,6px)}
+.cnt{position:absolute;right:max(3vw,10px);top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:80px;font-family:"Cormorant Garamond";font-style:italic;color:var(--wh);font-size:16px}
+.cnt b{font-weight:500;position:relative;top:-64px}.cnt i{position:relative;top:64px}
+@media(max-width:600px){.cnt{display:none}.cap{display:none;padding:0 50px}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:56px}
+.ph{aspect-ratio:1;position:relative;overflow:hidden;cursor:zoom-in;border:0;padding:0;background:var(--alt)}
+.ph i{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s ease}
+.ph:hover i{transform:scale(1.05)}
+.ph em{position:absolute;left:10px;bottom:8px;font:400 11px Jost;letter-spacing:.14em;color:#ffffff88;font-style:normal}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
+.soc{display:flex;gap:22px;justify-content:center;margin-top:64px}
+.soc a{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--ln);border-radius:50%;color:var(--wh)}
+.soc svg{width:20px;height:20px;fill:currentColor}
+.eb{font:400 13px Jost;letter-spacing:.42em;color:var(--ink);margin:0 0 18px}
+.big{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(38px,6vw,76px);line-height:1.12;max-width:1000px;margin:0 auto 26px;color:var(--wh)}
+.big em{font-style:italic;color:var(--ink);white-space:nowrap}
+.intro{max-width:520px;margin:0 auto;color:#9fb1d1;font-size:17px;line-height:1.75}
+@media(max-width:600px){.eb{font-size:11px;letter-spacing:.32em}.intro{font-size:15px}}
+.stats{background:var(--deep);padding:clamp(36px,5vw,60px) 0;border-bottom:1px solid var(--ln)}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:center}
+.sg b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,4.4vw,54px);line-height:1;color:var(--ink);font-variant-numeric:oldstyle-nums}
+.sg span{display:block;margin-top:10px;font:400 12px Jost;letter-spacing:.22em;text-transform:uppercase;color:#9fb1d1}
+@media(max-width:700px){.sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}.sg span{font-size:11px;letter-spacing:.16em}}
+.hint{font-size:13px;color:var(--mut);text-align:center;margin-top:14px}
+</style>
+<main id="home" class="page on">
+  <section class="hero" id="hero">
+    <div id="slides"></div>
+    <button class="ar pv" id="pv" aria-label="Previous slide">←</button>
+    <button class="ar nx" id="nx" aria-label="Next slide">→</button>
+    <div class="cnt" aria-hidden="true"><b id="cur">01</b><i id="tot">05</i></div>
+  </section>
+  <section class="band" style="background:var(--alt)"><div class="wrap c">
+    <p class="eb">LOVE. ART. CAPTURED</p>
+    <h2 class="big">Celebrate your love story, <em>every detail</em> with timeless beauty</h2>
+    <p class="intro">Wedding photographers and cinematographers based in Egypt, telling real stories with emotion.</p>
+    <div class="grid" id="hg"></div>
+    <div class="soc" id="soc1"></div>
+  </div></section>
+  <section class="stats"><div class="wrap sg">
+    <div><b data-n="1" data-s="M+">1M+</b><span>Stunning shots</span></div>
+    <div><b data-n="500" data-s="+">500+</b><span>Weddings</span></div>
+    <div><b data-n="18" data-s="K+">18K+</b><span>Followers</span></div>
+    <div><b data-n="10" data-s="+">10+</b><span>Years of experience</span></div>
+  </div></section>
+</main>
+
+<!-- ABOUT -->
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,80px)}
+.two p,.two li{font-family:"Cormorant Garamond";font-size:19px;line-height:1.6;color:var(--ink)}
+.two ul{padding:0;list-style:none}.two li{margin-bottom:18px}.two li::before{content:"• "}
+.fd{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:80px}
+.fd .ph{cursor:default;aspect-ratio:4/5}
+.story{margin:0 0 26px}.story p{margin:0 0 14px;color:var(--mut);font-size:16px;line-height:1.75}
+.story .first{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;line-height:1.4;color:var(--wh)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border:1px solid var(--ink);color:var(--wh);background:none;font:700 13px "Cormorant Garamond";letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.two,.fd{grid-template-columns:1fr}}
+</style>
+<main id="about" class="page"><section class="band"><div class="wrap">
+  <div class="two">
+    <div><h2>Vision</h2><p><b style="font-weight:600;color:var(--wh)">Capturing Moments. Creating Memories.</b></p><p>To turn life’s most beautiful moments into timeless memories through creative photography and cinematic storytelling.</p></div>
+    <div><h2>Mission</h2><p><b style="font-weight:600;color:var(--wh)">Creativity, Passion &amp; Excellence.</b></p><p>We are a dedicated team of photographers and filmmakers, committed to capturing every detail with creativity, professionalism, and passion, delivering beautiful stories that last forever.</p></div>
+  </div>
+  <div class="fd">
+    <div class="ph fdp"><i style="background-image:url(founder.jpg);background-position:center 20%"></i></div>
+    <div><h2>Abanoup Nader</h2><div class="story">
+<p class="first">I capture your moments in a way that's creative, fun and unforgettable.</p>
+<p>The moment I switch on my camera, the normal world disappears. I don't just see people, I see emotions. I notice the eyes before the tears, and the smile before it happens.</p>
+<p>I'm not just carrying a camera. I'm carrying the emotions of a bride, the hopes of a groom, and the love of a family.</p>
+<p>At the end of the day I copy thousands of photos to my hard drive, but the emotions I keep in my heart. And somehow, I carry a little piece of every story I've photographed.</p>
+</div><a class="btn" href="https://wa.me/201158781164">Contact me</a></div>
+  </div>
+</div></section></main>
+
+<!-- FILMS -->
+<style>
+.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;margin-bottom:70px}
+.film:nth-child(even) .ph{order:2}
+.film .ph{aspect-ratio:4/5;cursor:pointer}
+.film .pl{position:absolute;inset:0;display:grid;place-items:center}
+.film .pl b{width:72px;height:72px;border-radius:50%;border:1px solid #fff;display:grid;place-items:center;color:#fff;font-size:22px;background:#0915284d}
+.film p{color:var(--mut);margin:0 0 18px}.film a{text-decoration:none;font-size:22px;color:var(--wh)}
+@media(max-width:700px){.film{grid-template-columns:1fr}.film:nth-child(even) .ph{order:0}}
+</style>
+<main id="films" class="page"><section class="band"><div class="wrap" id="filmlist"></div></section></main>
+
+<!-- PACKAGES -->
+<style>
+.pk h2{display:inline-block;border-bottom:1px solid var(--ink);padding-bottom:4px;font-size:clamp(28px,3.4vw,38px)}
+.card{max-width:560px;margin:28px auto 70px;background:var(--deep);padding:clamp(22px,4vw,40px)}
+.card h3{text-align:center;font-family:Jost;font-weight:400;font-size:28px;letter-spacing:.04em}
+.card h3 small{font-size:15px;color:var(--mut);display:block;letter-spacing:.1em}
+.hrs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--ink);margin:18px 0}
+.hrs div{text-align:center;border-inline-start:1px solid var(--ink)}.hrs div:first-child{border:0}
+.hrs span{display:block;padding:10px;font-size:20px;border-bottom:1px solid var(--ink);color:var(--wh)}
+.hrs b{display:block;padding:10px;font-weight:400;font-size:19px;white-space:nowrap;color:var(--wh)}
+.hrs b small,.ex small,.fl b small{color:var(--mut);font-size:13px}
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ink);font-size:14px}
+.ex div{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--ln)}
+.ex .t{grid-column:1/-1;justify-content:center;letter-spacing:.3em;background:#e5d7ca1a;color:var(--wh)}
+.ex b{font-weight:400;white-space:nowrap;color:var(--wh)}
+.fl{border-top:1px solid var(--ln);padding:20px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.fl h4{grid-column:1/-1;justify-self:center;margin:0;border:1px solid var(--ink);padding:4px 14px;font:400 18px Jost;color:var(--wh)}
+.fl ul{margin:0;padding:0;list-style:none;font-size:14px}.fl li::before{content:"- "}
+.fl b{font-weight:400;font-size:20px;white-space:nowrap;color:var(--wh);border-inline-start:1px solid var(--ln);padding-inline-start:18px}
+.terms{max-width:760px;margin:0 auto}.terms li{margin-bottom:8px;color:var(--mut)}
+@media(max-width:520px){.ex{grid-template-columns:1fr}}
+</style>
+<main id="packages" class="page pk"><section class="band"><div class="wrap c">
+  <h2>Packages</h2>
+  <p class="p">Every wedding is different, so we share our packages personally. Tell us about your day and we'll send you the packages, prices and our availability for your date.</p>
+  <div id="pkform"></div>
+</div></section></main>
+
+<!-- CONTACT -->
+<style>
+form{display:grid;gap:16px;max-width:620px;margin:36px auto 0;text-align:start}
+label{display:grid;gap:6px;font:700 12px "Cormorant Garamond";letter-spacing:.2em;text-transform:uppercase;color:var(--wh)}
+input,textarea,select{font:300 16px Jost;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ln);padding:12px 2px;min-height:48px}
+select{appearance:none;background:var(--bg)}select option{background:var(--deep)}
+input:focus,textarea:focus,select:focus{outline:0;border-bottom-color:var(--ink)}textarea{min-height:110px;resize:vertical}
+.ok{display:none;text-align:center;margin-top:20px}.ok.on{display:block}.err{color:#ffb4a6;font-size:14px;min-height:1em;margin:0}
+</style>
+
+
+<!-- FOOTER -->
+<style>
+footer{background:var(--deep);padding:26px 0 16px}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--ln)}
+.flogo{height:38px;width:auto;margin:0}
+.fn{display:flex;flex-wrap:wrap;gap:0 22px}
+.fn a{font:700 11px "Cormorant Garamond";letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--wh);padding:10px 0;opacity:.85}
+.top{background:none;border:0;color:var(--ink);font-size:18px;width:44px;height:44px;cursor:pointer}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;flex-wrap:wrap}
+.fb em{font-family:"Cormorant Garamond";font-size:14px;color:var(--mut)}
+.fb .soc{margin:0;gap:4px}.fb .soc a{border:0;width:36px;height:36px;color:var(--mut)}
+
+@media(max-width:600px){
+ .band{padding:44px 0}.wrap{padding:0 16px}
+ h2{font-size:30px}h3{font-size:22px}.p{font-size:15px}
+ nav .in{padding:0 6px 0 14px;grid-template-columns:1fr 36px}.mark{grid-column:1;justify-self:start;padding:0}.mark img{height:21px}
+ .burger{grid-column:2}
+ .burger{width:36px;height:36px;gap:3.5px}.burger span{width:17px;height:1.2px}
+ .flogo{height:30px}.pn img{width:140px}
+ .hero{height:62vh;min-height:320px}.ar{width:40px;height:40px;font-size:20px}
+ .grid{margin-top:32px;gap:4px}.soc{margin-top:40px}
+ .albums{gap:28px;margin-top:32px}.film{margin-bottom:44px;gap:16px}.fd{margin-top:48px}
+ .two p,.two li{font-size:17px}
+ .card{margin:20px -4px 48px;padding:18px 14px}.card h3{font-size:22px}
+ .hrs span{font-size:16px;padding:8px 4px}.hrs b{font-size:15px;padding:8px 4px}
+ .fl{grid-template-columns:1fr;gap:10px}.fl b{border:0;padding:0}
+ .pn{padding:64px 24px 26px;width:66vw}.pn a.l{font-size:14px;padding:10px 0}.pn img{width:110px}
+ .ft{justify-content:center;text-align:center}.fn{justify-content:center;gap:0 14px}.top{display:none}
+ .fb{justify-content:center;flex-direction:column-reverse;text-align:center}.fb em{font-size:13px}
+}
+</style>
+<footer><div class="wrap">
+  <div class="ft"><img class="flogo" src="logo.png" alt="Abanoup Nader Photography"><div class="fn"><a href="#home">Home</a><a href="#about">About</a><a href="#films">Cinematography</a><a href="#packages">Packages</a></div><button class="top" id="top" aria-label="Back to top">↑</button></div>
+  <div class="fb"><em>All content copyright © Abanoup Nader Photography</em><div class="soc" id="soc2"></div></div>
+</div></footer>
+
+
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:#091528f2;display:none;place-items:center;padding:20px}
+.lb.on{display:grid}.lb .im{width:min(90vw,900px);aspect-ratio:3/2;background-size:contain;background-repeat:no-repeat;background-position:center;position:relative}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:28px;width:48px;height:48px;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .a{left:10px;top:50%}.lb .b{right:10px;top:50%}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--mut);margin:0}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><div class="im" id="lbi"></div><button class="x" id="lx" aria-label="Close">✕</button><button class="a" id="la" aria-label="Previous">←</button><button class="b" id="lbn" aria-label="Next">→</button><p id="lp"></p></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// placeholder "prints": warm, cool and b&w tones that read like photos at a glance
+const tones=[['#c99a72','#3a2a2a'],['#e5d7ca','#7f8a8f'],['#2f3b2a','#a7b08a'],['#d9b38c','#5d4a5a'],['#9aa6b3','#1f2b3f'],['#eeeae6','#9a9590'],['#3d2b25','#c88454'],['#6b7f99','#e8dccf'],['#bfa48a','#2a2320'],['#1c1c1c','#8c8c8c'],['#e3c7a8','#8b5e4a'],['#4b5d6e','#c9b9a6']];
+let photos=[];
+const N=24;
+const bg=i=>photos.length?`url("${photos[i%photos.length]}")`:(()=>{const[a,b]=tones[i%tones.length];return`radial-gradient(circle at ${20+i*37%60}% ${15+i*23%50}%,#fff3 0,transparent 35%),linear-gradient(${120+i*29%120}deg,${a},${b})`})();
+const paint=()=>{$$('.ph:not(.fdp)').forEach(el=>{el.querySelector('i').style.backgroundImage=bg(+el.dataset.i)});$$('.sl').forEach((el,k)=>el.style.backgroundImage=bg(k*5+2))};
+
+$('#hg').innerHTML=Array.from({length:N},(_,i)=>`<button class="ph" data-i="${i}" aria-label="Open photo ${i+1}"><i></i><em>${String(i+1).padStart(2,'0')}</em></button>`).join('');
+
+// hero slider
+const caps=[['Honest. Timeless. Yours.','WE TELL LOVE STORIES'],['Every look, kept.','PHOTOGRAPHY · CINEMATOGRAPHY'],['From the first light to the last dance.','FULL-DAY COVERAGE'],['Your day, as it really was.','NO POSES. NO NOISE.'],['Made to be watched again.','WEDDING FILMS']];
+$('#slides').innerHTML=caps.map((_,k)=>`<div class="sl${k?'':' on'}"></div>`).join('');
+$('#tot').textContent=String(caps.length).padStart(2,'0');
+let cur=0,timer;
+const go=n=>{cur=(n+caps.length)%caps.length;$$('.sl').forEach((s,k)=>s.classList.toggle('on',k===cur));$('#cur').textContent=String(cur+1).padStart(2,'0');clearInterval(timer);timer=setInterval(()=>go(cur+1),6000)};
+$('#pv').onclick=()=>go(cur-1);$('#nx').onclick=()=>go(cur+1);go(0);
+
+// socials
+const ig='<svg viewBox="0 0 24 24" fill-rule="evenodd"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.2 2.3 2.3 4.2 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.7 2.1 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.7-.2 5.6-2.1 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.7-2.1-5.6-5.8-5.8C15 2 14.7 2 12 2z"/></svg>';
+const fb='<svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22z"/></svg>';
+['#soc1','#soc2'].forEach(s=>$(s).innerHTML=`<a href="https://www.facebook.com/AbanoupNaderPhotography" aria-label="Facebook">${fb}</a><a href="https://www.instagram.com/abanoupnader.photographer/" aria-label="Instagram">${ig}</a>`);
+
+// about founder slot already in HTML
+// films
+const films=[['Highlights Wedding Film','North Coast · 8 min'],['Short Wedding Film','Cairo · 5 min'],['Engagement Teaser','Alexandria · 1 min']];
+$('#filmlist').innerHTML=`<h2 class="c" style="margin-bottom:56px">Cinematography</h2>`+films.map(([t,p],k)=>`<div class="film"><div class="ph" data-i="${k*3+6}"><i></i><span class="pl"><b>▶</b></span></div><div><h3>Couple Name ${k+1}</h3><p>${t}<br><small>${p}</small></p><a href="#packages" aria-label="Request packages">→</a></div></div>`).join('')+``;
+
+// contact form (in packages + contact)
+const WA='201158781164';
+const formHTML=id=>`<form id="${id}" novalidate><label>Name *<input name="n" autocomplete="name"></label><label>Email address *<input name="e" type="email" autocomplete="email"></label><label>Mobile number *<input name="m" type="tel" autocomplete="tel"></label><label>Wedding date<input name="d" type="date"></label><label>Message *<textarea name="t"></textarea></label><p class="err" role="alert"></p><div class="c"><button class="btn" type="submit">Send on WhatsApp</button></div></form>`;
+$('#pkform').innerHTML=`<form id="f2" novalidate><label>Name *<input name="n" autocomplete="name"></label><label>Mobile number *<input name="m" type="tel" autocomplete="tel"></label><label>Wedding date *<input name="d" type="date"></label><label>Venue / city<input name="v"></label><label>Interested in<select name="s"><option>Photography</option><option>Cinematography</option><option>Photography + Cinematography</option></select></label><label>Number of guests<input name="g" inputmode="numeric"></label><label>Anything else?<textarea name="t"></textarea></label><p class="err" role="alert"></p><div class="c"><button class="btn" type="submit">Request packages</button></div></form>`;
+$$('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const v=n=>(f.elements[n]?.value||'').trim();const er=f.querySelector('.err');
+ const pk=f.id==='f2';const need=pk?['n','m','d']:['n','e','m','t'];
+ if(need.some(n=>!v(n))){er.textContent='Please fill in all the starred fields.';return}er.textContent='';
+ const msg=pk?`Hi, I'd like to receive your packages.\nName: ${v('n')}\nMobile: ${v('m')}\nWedding date: ${v('d')}\nVenue: ${v('v')||'-'}\nInterested in: ${v('s')}\nGuests: ${v('g')||'-'}\n${v('t')}`:`Hi, I'd like to book.\nName: ${v('n')}\nEmail: ${v('e')}\nMobile: ${v('m')}\nDate: ${v('d')||'-'}\n${v('t')}`;
+ const url=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+ let w=null;try{w=window.open(url,'_blank')}catch(_){}
+ if(!w){try{location.href=url}catch(_){}}}));
+
+// stats count-up
+{const els=$$('.sg b');let done=false;const run=()=>{if(done)return;done=true;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;els.forEach(el=>{const n=+el.dataset.n,suf=el.dataset.s,t0=performance.now(),d=1400;const f=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){run();io.disconnect()}},{threshold:.4});io.observe($('.sg'))}
+// routing
+const pages=['home','about','films','packages'];
+const route=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'home';$$('.page').forEach(x=>x.classList.toggle('on',x.id===p));$$('.pn a.l').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+p));menu(false);scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+function menu(o){$('#dr').classList.toggle('open',o);$('#bg').setAttribute('aria-expanded',o);if(o)$('#dx').focus()}
+$('#bg').onclick=()=>menu(true);$('#dx').onclick=$('#sh').onclick=()=>menu(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+
+// lightbox
+let li=0;const lbShow=i=>{li=(i+N)%N;$('#lbi').style.backgroundImage=bg(li);$('#lp').textContent=`${li+1} / ${N}`};
+$('#hg').addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;lbShow(+b.dataset.i);$('#lb').classList.add('on');$('#lx').focus()});
+$('#lx').onclick=()=>$('#lb').classList.remove('on');$('#la').onclick=()=>lbShow(li-1);$('#lbn').onclick=()=>lbShow(li+1);
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')$('#lb').classList.remove('on');if(e.key==='ArrowLeft')lbShow(li-1);if(e.key==='ArrowRight')lbShow(li+1)});
+
+paint();
+}
+</script>
+</body>
+</html>
